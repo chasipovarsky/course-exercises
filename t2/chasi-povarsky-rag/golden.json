@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "corpus": "FastAPI docs/en/docs/{tutorial,advanced}, fastapi@5cb6272ed7e3e07eaf6978e1e65b94aca76fa8e0",
+  "hit_rule": "A source is {file, heading}. Its span is the text of the loaded (include-expanded) page from that heading up to the next heading of the same or higher level, so it includes its subsections. A retrieved chunk is a hit for a source when chunk.file == source.file and the chunk's character span overlaps the source span by at least min(100, source span length) characters. The rule is identical for v0 (fixed windows) and v1 (structural chunks); for v1 it reduces to 'the chunk sits in that section or one of its subsections'. Each entry of `sources` is one required source group; a group is hit if any of its alternatives is hit. recall@8 = fraction of groups hit in the top 8 (identifier/paraphrase have one group, so recall is 0 or 1; multi_source has two). MRR uses the rank of the first chunk that hits any group. no_answer questions have no sources and are scored on empty retrieval and insufficient_context instead.",
+  "questions": [
+    {
+      "id": "id1",
+      "type": "identifier",
+      "question": "What does response_model_exclude_unset do?",
+      "sources": [[{"file": "tutorial/response-model.md", "heading": "Use the `response_model_exclude_unset` parameter"}]],
+      "reference_answer": "Set on the path operation decorator (response_model_exclude_unset=True), it makes the response omit fields that were not explicitly set and only have their default values; values that were set (even to the default) are still included."
+    },
+    {
+      "id": "id2",
+      "type": "identifier",
+      "question": "What is app.dependency_overrides used for?",
+      "sources": [[
+        {"file": "advanced/testing-dependencies.md", "heading": "Use the `app.dependency_overrides` attribute"},
+        {"file": "advanced/settings.md", "heading": "Settings and testing"}
+      ]],
+      "reference_answer": "It is a dict on the FastAPI app used to override dependencies, mainly in tests: the key is the original dependency function and the value is the replacement. Reset it with app.dependency_overrides = {}."
+    },
+    {
+      "id": "id3",
+      "type": "identifier",
+      "question": "How do I override the default handler for RequestValidationError?",
+      "sources": [[
+        {"file": "tutorial/handling-errors.md", "heading": "Override request validation exceptions"},
+        {"file": "tutorial/handling-errors.md", "heading": "Use the `RequestValidationError` body"}
+      ]],
+      "reference_answer": "Import RequestValidationError from fastapi.exceptions and register a handler with @app.exception_handler(RequestValidationError); the handler receives the Request and the exception and returns your own response (e.g. a PlainTextResponse with status 400)."
+    },
+    {
+      "id": "pa1",
+      "type": "paraphrase",
+      "question": "How do I return a 404 when an item isn't found?",
+      "sources": [[{"file": "tutorial/handling-errors.md", "heading": "Use `HTTPException`"}]],
+      "reference_answer": "Import HTTPException from fastapi and raise HTTPException(status_code=404, detail=\"Item not found\") in the path operation; FastAPI turns it into a 404 response with a JSON body {\"detail\": ...}."
+    },
+    {
+      "id": "pa2",
+      "type": "paraphrase",
+      "question": "After an order is placed, how can I send the confirmation email without making the client wait for it?",
+      "sources": [[{"file": "tutorial/background-tasks.md", "heading": "Background Tasks"}]],
+      "reference_answer": "Declare a parameter of type BackgroundTasks in the path operation and call background_tasks.add_task(send_email, ...); the task runs after the response has been returned."
+    },
+    {
+      "id": "pa3",
+      "type": "paraphrase",
+      "question": "My React app on localhost:3000 gets blocked by the browser when it calls my API on port 8000. How do I fix it?",
+      "sources": [[{"file": "tutorial/cors.md", "heading": "Use `CORSMiddleware`"}]],
+      "reference_answer": "It is a CORS issue: add CORSMiddleware with app.add_middleware(CORSMiddleware, allow_origins=[\"http://localhost:3000\"], ...) and set allow_credentials / allow_methods / allow_headers as needed."
+    },
+    {
+      "id": "ms1",
+      "type": "multi_source",
+      "question": "In one endpoint, how do I read a value from a cookie and another value from a custom request header?",
+      "sources": [
+        [{"file": "tutorial/cookie-params.md", "heading": "Cookie Parameters"}],
+        [{"file": "tutorial/header-params.md", "heading": "Header Parameters"}]
+      ],
+      "reference_answer": "Declare one parameter with Cookie() (e.g. ads_id: Annotated[str | None, Cookie()] = None) and another with Header() (e.g. user_agent: Annotated[str | None, Header()] = None); Header converts underscores in the name to hyphens."
+    },
+    {
+      "id": "ms2",
+      "type": "multi_source",
+      "question": "How do I open a resource when the app starts, close it on shutdown, and make sure that startup/shutdown logic also runs in my tests?",
+      "sources": [
+        [{"file": "advanced/events.md", "heading": "Lifespan"}],
+        [{"file": "advanced/testing-events.md", "heading": "Testing Events: lifespan and startup - shutdown"}]
+      ],
+      "reference_answer": "Define an @asynccontextmanager lifespan(app) function: code before yield runs at startup, code after yield at shutdown, and pass it as FastAPI(lifespan=lifespan). In tests, use TestClient(app) inside a with statement so the lifespan runs."
+    },
+    {
+      "id": "na1",
+      "type": "no_answer",
+      "question": "How do I limit each client IP to 100 requests per minute in FastAPI?",
+      "sources": [],
+      "reference_answer": "Not covered: the tutorial/advanced docs have no rate limiting (searched: rate limit, throttl, 429, too many requests, requests per).",
+      "verified_absent": ["rate.?limit", "throttl", "\\b429\\b", "too many requests", "requests per"]
+    },
+    {
+      "id": "na2",
+      "type": "no_answer",
+      "question": "How do I deploy my FastAPI app to AWS Lambda with Mangum?",
+      "sources": [],
+      "reference_answer": "Not covered: AWS Lambda / Mangum / serverless deployment is not in the tutorial/advanced docs (only hit for 'lambda' is a Python lambda in opentelemetry.md; 'aws' only appears as part of 'flaws').",
+      "verified_absent": ["mangum", "serverless", "aws lambda", "\\baws\\b"]
+    }
+  ]
+}
