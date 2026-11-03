@@ -210,6 +210,7 @@ def tokenizer():
     if _tok is None:
         from transformers import AutoTokenizer
         _tok = AutoTokenizer.from_pretrained("intfloat/multilingual-e5-small")
+        _tok.model_max_length = 10**9       # only used for counting/offsets; the embedder truncates itself
     return _tok
 
 
@@ -282,6 +283,31 @@ def _split_code(text: str, s: int, e: int) -> list[tuple[int, int]]:
     return [(s + a, s + b) for a, b in zip(bounds, bounds[1:]) if body[a:b].strip()]
 
 
+def _split_long(text: str, s: int, e: int) -> list[tuple[int, int]]:
+    """Fallback for a piece still over V1_MAX_TOKENS (tables, console output, import headers):
+    pack whole lines; a single over-long line is cut by tokenizer offsets."""
+    out, cur_s, cur_tok, pos = [], s, 0, s
+    for line in text[s:e].splitlines(keepends=True):
+        t = ntok(line)
+        if t > V1_MAX_TOKENS:
+            if pos > cur_s:
+                out.append((cur_s, pos))
+            offs = tokenizer()(line, add_special_tokens=False, return_offsets_mapping=True)["offset_mapping"]
+            for i in range(0, len(offs), V1_MAX_TOKENS):
+                w = offs[i:i + V1_MAX_TOKENS]
+                out.append((pos + w[0][0], pos + w[-1][1]))
+            cur_s, cur_tok = pos + len(line), 0
+        elif cur_tok + t > V1_MAX_TOKENS and pos > cur_s:
+            out.append((cur_s, pos))
+            cur_s, cur_tok = pos, t
+        else:
+            cur_tok += t
+        pos += len(line)
+    if pos > cur_s and text[cur_s:pos].strip():
+        out.append((cur_s, pos))
+    return out
+
+
 def chunk_v1(docs: list[Doc]) -> list[Chunk]:
     out = []
     for d in docs:
@@ -289,10 +315,11 @@ def chunk_v1(docs: list[Doc]) -> list[Chunk]:
         for sec in sections(d):
             pieces = []
             for s, e, is_code in _blocks(d.text[sec.start:sec.own_end], sec.start):
-                if is_code and ntok(d.text[s:e]) > V1_MAX_TOKENS:
-                    pieces.extend(_split_code(d.text, s, e))
-                else:
+                if ntok(d.text[s:e]) <= V1_MAX_TOKENS:
                     pieces.append((s, e))
+                    continue
+                for a, b in (_split_code(d.text, s, e) if is_code else [(s, e)]):
+                    pieces.extend([(a, b)] if ntok(d.text[a:b]) <= V1_MAX_TOKENS else _split_long(d.text, a, b))
             # drop the heading line itself; the breadcrumb carries it
             pieces = [(s, e) for s, e in pieces if not HEADING.match(d.text[s:e].strip())]
             # greedy packing of consecutive pieces up to V1_MAX_TOKENS
@@ -494,7 +521,9 @@ def main() -> None:
         c.context = r["context"] if r else ""
     have = sum(1 for c in v1 if c.context)
     manifest["v1_with_context"] = have
-    manifest["situate_total_usd_all_runs"] = round(sum(r["usd"] for r in cache.values()), 6)
+    # guard.py shares the cache file; its injected page is not part of the corpus cost
+    manifest["situate_total_usd_all_runs"] = round(sum(r["usd"] for r in cache.values()
+                                                       if not r["file"].startswith("injected/")), 6)
     save_chunks("v1", v1)
     if have == len(v1):
         np.save(INDEX_DIR / "v1_emb_ctx.npy", emb.passages([v1_embed_text(c, True) for c in v1]))

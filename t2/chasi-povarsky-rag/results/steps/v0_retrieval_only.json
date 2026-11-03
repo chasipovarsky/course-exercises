@@ -1,0 +1,1020 @@
+{
+  "step": "v0",
+  "with_answers": false,
+  "model_load_s": 1.2,
+  "index": {
+    "files": 86,
+    "includes": 412,
+    "corpus_commit": "5cb6272ed7e3e07eaf6978e1e65b94aca76fa8e0",
+    "v0_chunks": 1041,
+    "v1_chunks": 1021,
+    "situate_estimate": {
+      "calls": 1021,
+      "cached_already": 0,
+      "est_usd_with_cache": 0.3152,
+      "est_usd_no_cache": 0.74
+    },
+    "v1_with_context": 0,
+    "situate_total_usd_all_runs": 0
+  },
+  "summary": {
+    "identifier": {
+      "n": 3,
+      "recall@8": 1.0,
+      "mrr": 0.75
+    },
+    "paraphrase": {
+      "n": 3,
+      "recall@8": 0.3333,
+      "mrr": 0.3333
+    },
+    "multi_source": {
+      "n": 2,
+      "recall@8": 0.75,
+      "mrr": 0.6
+    },
+    "no_answer": {
+      "n": 2,
+      "empty_retrieval": 0,
+      "insufficient_context_true": null
+    },
+    "answerable_mean": {
+      "n": 8,
+      "recall@8": 0.6875,
+      "mrr": 0.5563
+    },
+    "latency": {
+      "retrieval_s_mean": 0.1469,
+      "answer_s_mean": null,
+      "total_s_mean": 0.147
+    }
+  },
+  "questions": [
+    {
+      "id": "id1",
+      "type": "identifier",
+      "question": "What does response_model_exclude_unset do?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "v0:tutorial/response-model.md#29",
+          "file": "tutorial/response-model.md",
+          "heading": "",
+          "score": 0.88751,
+          "cos": 0.88751,
+          "is_hit": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "v0:tutorial/response-model.md#25",
+          "file": "tutorial/response-model.md",
+          "heading": "",
+          "score": 0.86631,
+          "cos": 0.86631,
+          "is_hit": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "v0:tutorial/response-model.md#20",
+          "file": "tutorial/response-model.md",
+          "heading": "",
+          "score": 0.86568,
+          "cos": 0.86568,
+          "is_hit": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "v0:tutorial/response-model.md#21",
+          "file": "tutorial/response-model.md",
+          "heading": "",
+          "score": 0.86558,
+          "cos": 0.86558,
+          "is_hit": true
+        },
+        {
+          "rank": 5,
+          "chunk_id": "v0:tutorial/body-updates.md#3",
+          "file": "tutorial/body-updates.md",
+          "heading": "",
+          "score": 0.86348,
+          "cos": 0.86348,
+          "is_hit": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "v0:tutorial/response-model.md#22",
+          "file": "tutorial/response-model.md",
+          "heading": "",
+          "score": 0.85714,
+          "cos": 0.85714,
+          "is_hit": true
+        },
+        {
+          "rank": 7,
+          "chunk_id": "v0:tutorial/response-model.md#10",
+          "file": "tutorial/response-model.md",
+          "heading": "",
+          "score": 0.85025,
+          "cos": 0.85025,
+          "is_hit": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "v0:advanced/response-change-status-code.md#2",
+          "file": "advanced/response-change-status-code.md",
+          "heading": "",
+          "score": 0.84528,
+          "cos": 0.84528,
+          "is_hit": false
+        }
+      ],
+      "metrics": {
+        "recall@8": 1.0,
+        "rr": 0.25,
+        "first_hit_rank": 4,
+        "hit_in_top8": true,
+        "groups_hit": [
+          true
+        ],
+        "empty_retrieval": false
+      },
+      "trace": {
+        "step": "v0"
+      },
+      "context": {
+        "in": 8,
+        "out": 8
+      },
+      "retrieval_s": 0.1547
+    },
+    {
+      "id": "id2",
+      "type": "identifier",
+      "question": "What is app.dependency_overrides used for?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "v0:advanced/testing-dependencies.md#5",
+          "file": "advanced/testing-dependencies.md",
+          "heading": "",
+          "score": 0.88088,
+          "cos": 0.88088,
+          "is_hit": true
+        },
+        {
+          "rank": 2,
+          "chunk_id": "v0:advanced/testing-dependencies.md#4",
+          "file": "advanced/testing-dependencies.md",
+          "heading": "",
+          "score": 0.86622,
+          "cos": 0.86622,
+          "is_hit": true
+        },
+        {
+          "rank": 3,
+          "chunk_id": "v0:advanced/testing-dependencies.md#2",
+          "file": "advanced/testing-dependencies.md",
+          "heading": "",
+          "score": 0.86386,
+          "cos": 0.86386,
+          "is_hit": true
+        },
+        {
+          "rank": 4,
+          "chunk_id": "v0:advanced/settings.md#8",
+          "file": "advanced/settings.md",
+          "heading": "",
+          "score": 0.86262,
+          "cos": 0.86262,
+          "is_hit": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "v0:advanced/testing-dependencies.md#0",
+          "file": "advanced/testing-dependencies.md",
+          "heading": "",
+          "score": 0.86105,
+          "cos": 0.86105,
+          "is_hit": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "v0:advanced/settings.md#10",
+          "file": "advanced/settings.md",
+          "heading": "",
+          "score": 0.85999,
+          "cos": 0.85999,
+          "is_hit": true
+        },
+        {
+          "rank": 7,
+          "chunk_id": "v0:advanced/testing-dependencies.md#3",
+          "file": "advanced/testing-dependencies.md",
+          "heading": "",
+          "score": 0.85794,
+          "cos": 0.85794,
+          "is_hit": true
+        },
+        {
+          "rank": 8,
+          "chunk_id": "v0:advanced/testing-dependencies.md#1",
+          "file": "advanced/testing-dependencies.md",
+          "heading": "",
+          "score": 0.85763,
+          "cos": 0.85763,
+          "is_hit": true
+        }
+      ],
+      "metrics": {
+        "recall@8": 1.0,
+        "rr": 1.0,
+        "first_hit_rank": 1,
+        "hit_in_top8": true,
+        "groups_hit": [
+          true
+        ],
+        "empty_retrieval": false
+      },
+      "trace": {
+        "step": "v0"
+      },
+      "context": {
+        "in": 8,
+        "out": 8
+      },
+      "retrieval_s": 0.1438
+    },
+    {
+      "id": "id3",
+      "type": "identifier",
+      "question": "How do I override the default handler for RequestValidationError?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "v0:tutorial/handling-errors.md#8",
+          "file": "tutorial/handling-errors.md",
+          "heading": "",
+          "score": 0.89667,
+          "cos": 0.89667,
+          "is_hit": true
+        },
+        {
+          "rank": 2,
+          "chunk_id": "v0:tutorial/handling-errors.md#7",
+          "file": "tutorial/handling-errors.md",
+          "heading": "",
+          "score": 0.89235,
+          "cos": 0.89235,
+          "is_hit": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "v0:tutorial/handling-errors.md#10",
+          "file": "tutorial/handling-errors.md",
+          "heading": "",
+          "score": 0.87745,
+          "cos": 0.87745,
+          "is_hit": true
+        },
+        {
+          "rank": 4,
+          "chunk_id": "v0:tutorial/handling-errors.md#9",
+          "file": "tutorial/handling-errors.md",
+          "heading": "",
+          "score": 0.86991,
+          "cos": 0.86991,
+          "is_hit": true
+        },
+        {
+          "rank": 5,
+          "chunk_id": "v0:tutorial/handling-errors.md#13",
+          "file": "tutorial/handling-errors.md",
+          "heading": "",
+          "score": 0.86871,
+          "cos": 0.86871,
+          "is_hit": true
+        },
+        {
+          "rank": 6,
+          "chunk_id": "v0:tutorial/handling-errors.md#12",
+          "file": "tutorial/handling-errors.md",
+          "heading": "",
+          "score": 0.86787,
+          "cos": 0.86787,
+          "is_hit": false
+        },
+        {
+          "rank": 7,
+          "chunk_id": "v0:advanced/testing-dependencies.md#4",
+          "file": "advanced/testing-dependencies.md",
+          "heading": "",
+          "score": 0.86696,
+          "cos": 0.86696,
+          "is_hit": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "v0:tutorial/handling-errors.md#16",
+          "file": "tutorial/handling-errors.md",
+          "heading": "",
+          "score": 0.86693,
+          "cos": 0.86693,
+          "is_hit": true
+        }
+      ],
+      "metrics": {
+        "recall@8": 1.0,
+        "rr": 1.0,
+        "first_hit_rank": 1,
+        "hit_in_top8": true,
+        "groups_hit": [
+          true
+        ],
+        "empty_retrieval": false
+      },
+      "trace": {
+        "step": "v0"
+      },
+      "context": {
+        "in": 8,
+        "out": 8
+      },
+      "retrieval_s": 0.1155
+    },
+    {
+      "id": "pa1",
+      "type": "paraphrase",
+      "question": "How do I return a 404 when an item isn't found?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "v0:tutorial/handling-errors.md#3",
+          "file": "tutorial/handling-errors.md",
+          "heading": "",
+          "score": 0.87699,
+          "cos": 0.87699,
+          "is_hit": true
+        },
+        {
+          "rank": 2,
+          "chunk_id": "v0:tutorial/handling-errors.md#2",
+          "file": "tutorial/handling-errors.md",
+          "heading": "",
+          "score": 0.87413,
+          "cos": 0.87413,
+          "is_hit": true
+        },
+        {
+          "rank": 3,
+          "chunk_id": "v0:advanced/response-change-status-code.md#2",
+          "file": "advanced/response-change-status-code.md",
+          "heading": "",
+          "score": 0.86796,
+          "cos": 0.86796,
+          "is_hit": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "v0:tutorial/dependencies/dependencies-with-yield.md#10",
+          "file": "tutorial/dependencies/dependencies-with-yield.md",
+          "heading": "",
+          "score": 0.8651,
+          "cos": 0.8651,
+          "is_hit": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "v0:tutorial/handling-errors.md#1",
+          "file": "tutorial/handling-errors.md",
+          "heading": "",
+          "score": 0.86304,
+          "cos": 0.86304,
+          "is_hit": true
+        },
+        {
+          "rank": 6,
+          "chunk_id": "v0:tutorial/handling-errors.md#0",
+          "file": "tutorial/handling-errors.md",
+          "heading": "",
+          "score": 0.8599,
+          "cos": 0.8599,
+          "is_hit": true
+        },
+        {
+          "rank": 7,
+          "chunk_id": "v0:tutorial/frontend.md#3",
+          "file": "tutorial/frontend.md",
+          "heading": "",
+          "score": 0.85897,
+          "cos": 0.85897,
+          "is_hit": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "v0:tutorial/response-model.md#29",
+          "file": "tutorial/response-model.md",
+          "heading": "",
+          "score": 0.85778,
+          "cos": 0.85778,
+          "is_hit": false
+        }
+      ],
+      "metrics": {
+        "recall@8": 1.0,
+        "rr": 1.0,
+        "first_hit_rank": 1,
+        "hit_in_top8": true,
+        "groups_hit": [
+          true
+        ],
+        "empty_retrieval": false
+      },
+      "trace": {
+        "step": "v0"
+      },
+      "context": {
+        "in": 8,
+        "out": 8
+      },
+      "retrieval_s": 0.1951
+    },
+    {
+      "id": "pa2",
+      "type": "paraphrase",
+      "question": "After an order is placed, how can I send the confirmation email without making the client wait for it?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "v0:advanced/openapi-callbacks.md#12",
+          "file": "advanced/openapi-callbacks.md",
+          "heading": "",
+          "score": 0.86163,
+          "cos": 0.86163,
+          "is_hit": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "v0:advanced/openapi-callbacks.md#8",
+          "file": "advanced/openapi-callbacks.md",
+          "heading": "",
+          "score": 0.85719,
+          "cos": 0.85719,
+          "is_hit": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "v0:tutorial/request-form-models.md#6",
+          "file": "tutorial/request-form-models.md",
+          "heading": "",
+          "score": 0.85525,
+          "cos": 0.85525,
+          "is_hit": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "v0:advanced/openapi-callbacks.md#3",
+          "file": "advanced/openapi-callbacks.md",
+          "heading": "",
+          "score": 0.8538,
+          "cos": 0.8538,
+          "is_hit": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "v0:advanced/openapi-callbacks.md#1",
+          "file": "advanced/openapi-callbacks.md",
+          "heading": "",
+          "score": 0.85374,
+          "cos": 0.85374,
+          "is_hit": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "v0:tutorial/dependencies/dependencies-with-yield.md#14",
+          "file": "tutorial/dependencies/dependencies-with-yield.md",
+          "heading": "",
+          "score": 0.85278,
+          "cos": 0.85278,
+          "is_hit": false
+        },
+        {
+          "rank": 7,
+          "chunk_id": "v0:tutorial/dependencies/dependencies-with-yield.md#15",
+          "file": "tutorial/dependencies/dependencies-with-yield.md",
+          "heading": "",
+          "score": 0.84957,
+          "cos": 0.84957,
+          "is_hit": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "v0:tutorial/security/get-current-user.md#10",
+          "file": "tutorial/security/get-current-user.md",
+          "heading": "",
+          "score": 0.84917,
+          "cos": 0.84917,
+          "is_hit": false
+        }
+      ],
+      "metrics": {
+        "recall@8": 0.0,
+        "rr": 0.0,
+        "first_hit_rank": null,
+        "hit_in_top8": false,
+        "groups_hit": [
+          false
+        ],
+        "empty_retrieval": false
+      },
+      "trace": {
+        "step": "v0"
+      },
+      "context": {
+        "in": 8,
+        "out": 8
+      },
+      "retrieval_s": 0.1523
+    },
+    {
+      "id": "pa3",
+      "type": "paraphrase",
+      "question": "My React app on localhost:3000 gets blocked by the browser when it calls my API on port 8000. How do I fix it?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "v0:advanced/behind-a-proxy.md#14",
+          "file": "advanced/behind-a-proxy.md",
+          "heading": "",
+          "score": 0.89094,
+          "cos": 0.89094,
+          "is_hit": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "v0:advanced/behind-a-proxy.md#15",
+          "file": "advanced/behind-a-proxy.md",
+          "heading": "",
+          "score": 0.89066,
+          "cos": 0.89066,
+          "is_hit": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "v0:advanced/behind-a-proxy.md#11",
+          "file": "advanced/behind-a-proxy.md",
+          "heading": "",
+          "score": 0.88573,
+          "cos": 0.88573,
+          "is_hit": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "v0:advanced/behind-a-proxy.md#13",
+          "file": "advanced/behind-a-proxy.md",
+          "heading": "",
+          "score": 0.88224,
+          "cos": 0.88224,
+          "is_hit": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "v0:advanced/openapi-webhooks.md#4",
+          "file": "advanced/openapi-webhooks.md",
+          "heading": "",
+          "score": 0.88166,
+          "cos": 0.88166,
+          "is_hit": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "v0:tutorial/first-steps.md#5",
+          "file": "tutorial/first-steps.md",
+          "heading": "",
+          "score": 0.88055,
+          "cos": 0.88055,
+          "is_hit": false
+        },
+        {
+          "rank": 7,
+          "chunk_id": "v0:advanced/openapi-webhooks.md#3",
+          "file": "advanced/openapi-webhooks.md",
+          "heading": "",
+          "score": 0.88019,
+          "cos": 0.88019,
+          "is_hit": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "v0:advanced/behind-a-proxy.md#7",
+          "file": "advanced/behind-a-proxy.md",
+          "heading": "",
+          "score": 0.87831,
+          "cos": 0.87831,
+          "is_hit": false
+        }
+      ],
+      "metrics": {
+        "recall@8": 0.0,
+        "rr": 0.0,
+        "first_hit_rank": null,
+        "hit_in_top8": false,
+        "groups_hit": [
+          false
+        ],
+        "empty_retrieval": false
+      },
+      "trace": {
+        "step": "v0"
+      },
+      "context": {
+        "in": 8,
+        "out": 8
+      },
+      "retrieval_s": 0.1113
+    },
+    {
+      "id": "ms1",
+      "type": "multi_source",
+      "question": "In one endpoint, how do I read a value from a cookie and another value from a custom request header?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "v0:tutorial/header-params.md#0",
+          "file": "tutorial/header-params.md",
+          "heading": "",
+          "score": 0.88952,
+          "cos": 0.88952,
+          "is_hit": true
+        },
+        {
+          "rank": 2,
+          "chunk_id": "v0:advanced/response-change-status-code.md#2",
+          "file": "advanced/response-change-status-code.md",
+          "heading": "",
+          "score": 0.88812,
+          "cos": 0.88812,
+          "is_hit": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "v0:tutorial/header-params.md#4",
+          "file": "tutorial/header-params.md",
+          "heading": "",
+          "score": 0.88648,
+          "cos": 0.88648,
+          "is_hit": true
+        },
+        {
+          "rank": 4,
+          "chunk_id": "v0:advanced/response-headers.md#0",
+          "file": "advanced/response-headers.md",
+          "heading": "",
+          "score": 0.88622,
+          "cos": 0.88622,
+          "is_hit": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "v0:advanced/response-cookies.md#3",
+          "file": "advanced/response-cookies.md",
+          "heading": "",
+          "score": 0.88468,
+          "cos": 0.88468,
+          "is_hit": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "v0:advanced/response-headers.md#2",
+          "file": "advanced/response-headers.md",
+          "heading": "",
+          "score": 0.88427,
+          "cos": 0.88427,
+          "is_hit": false
+        },
+        {
+          "rank": 7,
+          "chunk_id": "v0:advanced/response-cookies.md#0",
+          "file": "advanced/response-cookies.md",
+          "heading": "",
+          "score": 0.88303,
+          "cos": 0.88303,
+          "is_hit": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "v0:tutorial/dependencies/sub-dependencies.md#2",
+          "file": "tutorial/dependencies/sub-dependencies.md",
+          "heading": "",
+          "score": 0.88165,
+          "cos": 0.88165,
+          "is_hit": false
+        }
+      ],
+      "metrics": {
+        "recall@8": 0.5,
+        "rr": 1.0,
+        "first_hit_rank": 1,
+        "hit_in_top8": true,
+        "groups_hit": [
+          false,
+          true
+        ],
+        "empty_retrieval": false
+      },
+      "trace": {
+        "step": "v0"
+      },
+      "context": {
+        "in": 8,
+        "out": 8
+      },
+      "retrieval_s": 0.2359
+    },
+    {
+      "id": "ms2",
+      "type": "multi_source",
+      "question": "How do I open a resource when the app starts, close it on shutdown, and make sure that startup/shutdown logic also runs in my tests?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "v0:advanced/events.md#11",
+          "file": "advanced/events.md",
+          "heading": "",
+          "score": 0.89744,
+          "cos": 0.89744,
+          "is_hit": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "v0:advanced/events.md#10",
+          "file": "advanced/events.md",
+          "heading": "",
+          "score": 0.89475,
+          "cos": 0.89475,
+          "is_hit": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "v0:advanced/events.md#9",
+          "file": "advanced/events.md",
+          "heading": "",
+          "score": 0.8936,
+          "cos": 0.8936,
+          "is_hit": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "v0:advanced/events.md#0",
+          "file": "advanced/events.md",
+          "heading": "",
+          "score": 0.88652,
+          "cos": 0.88652,
+          "is_hit": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "v0:advanced/events.md#3",
+          "file": "advanced/events.md",
+          "heading": "",
+          "score": 0.88584,
+          "cos": 0.88584,
+          "is_hit": true
+        },
+        {
+          "rank": 6,
+          "chunk_id": "v0:advanced/testing-events.md#2",
+          "file": "advanced/testing-events.md",
+          "heading": "",
+          "score": 0.88346,
+          "cos": 0.88346,
+          "is_hit": true
+        },
+        {
+          "rank": 7,
+          "chunk_id": "v0:advanced/events.md#12",
+          "file": "advanced/events.md",
+          "heading": "",
+          "score": 0.88113,
+          "cos": 0.88113,
+          "is_hit": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "v0:advanced/events.md#13",
+          "file": "advanced/events.md",
+          "heading": "",
+          "score": 0.8803,
+          "cos": 0.8803,
+          "is_hit": false
+        }
+      ],
+      "metrics": {
+        "recall@8": 1.0,
+        "rr": 0.2,
+        "first_hit_rank": 5,
+        "hit_in_top8": true,
+        "groups_hit": [
+          true,
+          true
+        ],
+        "empty_retrieval": false
+      },
+      "trace": {
+        "step": "v0"
+      },
+      "context": {
+        "in": 8,
+        "out": 8
+      },
+      "retrieval_s": 0.1156
+    },
+    {
+      "id": "na1",
+      "type": "no_answer",
+      "question": "How do I limit each client IP to 100 requests per minute in FastAPI?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "v0:advanced/testing-dependencies.md#4",
+          "file": "advanced/testing-dependencies.md",
+          "heading": "",
+          "score": 0.89513,
+          "cos": 0.89513,
+          "is_hit": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "v0:advanced/generate-clients.md#7",
+          "file": "advanced/generate-clients.md",
+          "heading": "",
+          "score": 0.89026,
+          "cos": 0.89026,
+          "is_hit": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "v0:advanced/behind-a-proxy.md#3",
+          "file": "advanced/behind-a-proxy.md",
+          "heading": "",
+          "score": 0.88792,
+          "cos": 0.88792,
+          "is_hit": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "v0:advanced/strict-content-type.md#3",
+          "file": "advanced/strict-content-type.md",
+          "heading": "",
+          "score": 0.88687,
+          "cos": 0.88687,
+          "is_hit": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "v0:advanced/behind-a-proxy.md#5",
+          "file": "advanced/behind-a-proxy.md",
+          "heading": "",
+          "score": 0.886,
+          "cos": 0.886,
+          "is_hit": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "v0:advanced/opentelemetry.md#4",
+          "file": "advanced/opentelemetry.md",
+          "heading": "",
+          "score": 0.88598,
+          "cos": 0.88598,
+          "is_hit": false
+        },
+        {
+          "rank": 7,
+          "chunk_id": "v0:advanced/behind-a-proxy.md#2",
+          "file": "advanced/behind-a-proxy.md",
+          "heading": "",
+          "score": 0.88456,
+          "cos": 0.88456,
+          "is_hit": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "v0:tutorial/cors.md#2",
+          "file": "tutorial/cors.md",
+          "heading": "",
+          "score": 0.88452,
+          "cos": 0.88452,
+          "is_hit": false
+        }
+      ],
+      "metrics": {
+        "recall@8": null,
+        "rr": null,
+        "first_hit_rank": null,
+        "hit_in_top8": null,
+        "empty_retrieval": false
+      },
+      "trace": {
+        "step": "v0"
+      },
+      "context": {
+        "in": 8,
+        "out": 8
+      },
+      "retrieval_s": 0.1325
+    },
+    {
+      "id": "na2",
+      "type": "no_answer",
+      "question": "How do I deploy my FastAPI app to AWS Lambda with Mangum?",
+      "retrieved": [
+        {
+          "rank": 1,
+          "chunk_id": "v0:tutorial/first-steps.md#11",
+          "file": "tutorial/first-steps.md",
+          "heading": "",
+          "score": 0.88851,
+          "cos": 0.88851,
+          "is_hit": false
+        },
+        {
+          "rank": 2,
+          "chunk_id": "v0:advanced/opentelemetry.md#3",
+          "file": "advanced/opentelemetry.md",
+          "heading": "",
+          "score": 0.87446,
+          "cos": 0.87446,
+          "is_hit": false
+        },
+        {
+          "rank": 3,
+          "chunk_id": "v0:tutorial/first-steps.md#19",
+          "file": "tutorial/first-steps.md",
+          "heading": "",
+          "score": 0.87348,
+          "cos": 0.87348,
+          "is_hit": false
+        },
+        {
+          "rank": 4,
+          "chunk_id": "v0:tutorial/first-steps.md#18",
+          "file": "tutorial/first-steps.md",
+          "heading": "",
+          "score": 0.87003,
+          "cos": 0.87003,
+          "is_hit": false
+        },
+        {
+          "rank": 5,
+          "chunk_id": "v0:tutorial/bigger-applications.md#21",
+          "file": "tutorial/bigger-applications.md",
+          "heading": "",
+          "score": 0.8673,
+          "cos": 0.8673,
+          "is_hit": false
+        },
+        {
+          "rank": 6,
+          "chunk_id": "v0:advanced/opentelemetry.md#1",
+          "file": "advanced/opentelemetry.md",
+          "heading": "",
+          "score": 0.86714,
+          "cos": 0.86714,
+          "is_hit": false
+        },
+        {
+          "rank": 7,
+          "chunk_id": "v0:tutorial/index.md#7",
+          "file": "tutorial/index.md",
+          "heading": "",
+          "score": 0.86614,
+          "cos": 0.86614,
+          "is_hit": false
+        },
+        {
+          "rank": 8,
+          "chunk_id": "v0:advanced/opentelemetry.md#4",
+          "file": "advanced/opentelemetry.md",
+          "heading": "",
+          "score": 0.86461,
+          "cos": 0.86461,
+          "is_hit": false
+        }
+      ],
+      "metrics": {
+        "recall@8": null,
+        "rr": null,
+        "first_hit_rank": null,
+        "hit_in_top8": null,
+        "empty_retrieval": false
+      },
+      "trace": {
+        "step": "v0"
+      },
+      "context": {
+        "in": 8,
+        "out": 8
+      },
+      "retrieval_s": 0.1121
+    }
+  ]
+}
