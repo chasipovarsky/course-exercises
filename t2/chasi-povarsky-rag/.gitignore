@@ -1,0 +1,13 @@
+# keys live only in the shell environment
+.env
+.env.*
+
+# the corpus clone (only corpus/download.py is committed)
+corpus/fastapi/
+
+# caches and vectors
+cache/
+index/
+*.npy
+__pycache__/
+.venv/
