@@ -1,0 +1,28 @@
+# embedding cache (large, regenerated automatically)
+.cache/
+
+# environment files and secrets – never commit API keys
+.env
+.env.*
+*.env
+*.key
+*.pem
+secrets*
+*api_key*
+
+# Python
+__pycache__/
+*.pyc
+
+# logs with broken encoding (PowerShell UTF-16/cp862) – the readable copies are answers_utf8.log and answers_guard_utf8.log
+test.log
+answers.log
+answers_guard.log
+
+# submission archives
+*.zip
+
+# the repo root ignores *.log; these three are part of the submission (run outputs for the report, scanned for keys)
+!runs.log
+!answers_utf8.log
+!answers_guard_utf8.log
