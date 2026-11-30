@@ -11,6 +11,7 @@ runs/
 # anything that could hold a key (keys belong only in the shell environment)
 .env
 .env.*
+!.env.example
 *.env
 *.key
 *.pem
@@ -23,3 +24,8 @@ credentials*
 
 # scratch
 *.tmp
+
+# t3: local databases, offline traces and the submission zip
+*.db
+*.jsonl
+lesson-03-submission.zip
