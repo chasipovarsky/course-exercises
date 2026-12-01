@@ -29,3 +29,6 @@ credentials*
 *.db
 *.jsonl
 lesson-03-submission.zip
+
+# t4 is its own repo (lesson-04-research-evals), linked from README.md
+t4/
