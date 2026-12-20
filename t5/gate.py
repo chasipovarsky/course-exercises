@@ -74,7 +74,18 @@ def check(summary: dict) -> list[tuple[str, float | None, float | None, str]]:
     # "latency_p95": {"max": ...}}. The measured values are in summary["perf"] (bench.py prints them).
     # For each rule: a missing value is a failure (fail closed), and a value above "max" is a failure.
     # Append (metric, value, limit, "<why>") to failures.
-    pass
+    measured = summary.get("perf") or {}
+    for metric, rule in perf.items():
+        limit = rule.get("max")
+        value = measured.get(metric)
+        if limit is None:
+            # A budget rule without a limit cannot be checked: fail closed, never skip it silently.
+            failures.append((metric, value, None, "no 'max' in thresholds.json: the rule cannot be checked"))
+        elif not isinstance(value, (int, float)) or isinstance(value, bool) or value != value:
+            # None, absent, not a number, or NaN (the mean of no runs): the run did not measure it. Fail closed.
+            failures.append((metric, None, limit, "missing: the run did not measure it"))
+        elif value > limit:
+            failures.append((metric, value, limit, f"{value:.4g} > {limit} (over budget)"))
     return failures
 
 

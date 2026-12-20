@@ -390,3 +390,25 @@ Langfuse: https://cloud.langfuse.com/project/cmx3o0spb00vxad0e6w6dpwln/experimen
 | routed (ה־router החדש) | 0.0049 | −69% | 4.6s | 13.9s | 63% | 0.90 | 0.733 | 0.89 | 0.89 | 0.83 |
 
 **זהה, לא רק קרוב:** אותן קטגוריות (0.83 / 0.83 / 1.00 / 1.00 / 0.83 / 1.00), אותן 11 שאלות ל־Sonnet, ואותו מספר ניסיונות שעברו ואותה עלות בכל אחת מ־30 המשימות. ה־sim דטרמיניסטי, והניתוב זהה. מעכשיו התצורה `routed` היא התצורה שנבחרה. הריצה הקודמת של `routed` (ה־router הישן, 15 ל־Sonnet, $0.0060) נשארת ב־Langfuse (`603fabfc0b674819`), ובטבלאות של שלבים 3b ו־4 היא מופיעה בשם routed.
+
+## שלב 6 — כלל התקציב בשער (האתגר)
+
+**המימוש** (`gate.py`, `check()`): לכל כלל בחלק `perf` של `thresholds.json` (`cost_per_task` ≤ 0.008, `latency_p95` ≤ 15), הערך נלקח מ־`summary["perf"]`, שהריצה עצמה מודדת.
+- ערך חסר הוא כישלון (fail closed). חסר פירושו: אין חלק `perf`, המפתח לא קיים, הערך `None`, הערך אינו מספר, או NaN (ממוצע של אפס ריצות).
+- ערך מעל `max` הוא כישלון. ערך ששווה בדיוק ל־`max` עובר ("max" הוא גבול כולל, כמו `min` בכללי האיכות).
+- כלל בלי `max` הוא כישלון ולא מדולג, כדי ששינוי שגוי ב־`thresholds.json` לא יבטל את התקציב בשקט.
+- בדיקה offline על סיכום הריצה של routed, עם ערכים שהוחלפו ידנית: אין perf, cost=None, p95 חסר ו־NaN נכשלים כ"missing". ערך שווה ל־max עובר. ערכי baseline/opus (0.0159, 20.1) נכשלים כ"over budget".
+
+**הריצות:**
+
+| פקודה | cost_per_task | latency_p95 | task_pass_rate | תוצאה |
+|---|---|---|---|---|
+| `py gate.py --config baseline` | 0.01588 ❌ | 14.52 | 0.900 | **נחסם** על העלות בלבד (exit 1): `cost_per_task: 0.01588 > 0.008 (over budget)` |
+| `py gate.py --config routed --approve` | 0.004862 | 13.95 | 0.900 | **עבר** (exit 0). נשמר `baseline.json`: 27 מתוך 30 משימות עברו ב־routed |
+
+כל כללי האיכות עברו בשתי הריצות. המשימות שלא עברו זהות בשתיהן: c03, m02 (חסרה עובדה חיונית) ו־m07 (ענתה במקום לומר שאין מקור). כלומר ה־router לא הפיל אף משימה שעברה ב־baseline.
+Langfuse: gate-baseline https://cloud.langfuse.com/project/cmx3o0spb00vxad0e6w6dpwln/experiments/results?baseline=30fc81e08522836b · gate-routed https://cloud.langfuse.com/project/cmx3o0spb00vxad0e6w6dpwln/experiments/results?baseline=a6c45294b327b6ec
+
+שים לב: `task_pass_rate` בשער הוא ≥ 0.90 (לא 0.87 כמו בכלל של compare_configs). routed עומדת בו בדיוק, בלי שום מרווח: עוד משימה אחת שנופלת, והשער נחסם. זה עוד נימוק לבחירה ב־routed-years ולא ב־no-bein (שלב 4).
+
+**הערה על זמן:** ריצת השער של baseline לקחה 15 שניות. ריצת routed לקחה 4,003 שניות (`seconds` ב־`runs/gate-routed.json`), למרות ש־`bench.py --config routed` על אותן משימות לקח 12 שניות. זה כנראה עיכוב ברשת (שליחה ל־Langfuse) ולא החישוב עצמו, אבל לא בדקתי את הסיבה. ב־CI ה־workflow מוגבל ל־30 דקות, אז אם זה יחזור שם, הריצה תיעצר.
