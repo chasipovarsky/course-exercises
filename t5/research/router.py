@@ -11,7 +11,6 @@ Two strategies (research/configs.py chooses between them):
 The checks may use what the run recorded (result["citations"], result["fetched"], result["report"]), never the
 expected answer: in production there is none.
 """
-import os
 import re
 
 from research.corpus import corpus
@@ -39,7 +38,11 @@ PRICE = re.compile(r"מחיר|מחירון|עולה|עולות|עלות|לעלו
 MULTI_PART = [
     # two or more question marks: two questions in one message
     (re.compile(r"\?.*\?", re.S), "several question marks"),
-    # "בין X ל־Y": a comparison needs facts about two things (two searches, two answers)
+    # "בין X ל־Y" WITH A YEAR (see YEAR below): a comparison between two periods ("what changed between the 2023 and
+    # the 2025 policy") must quote the old, superseded document on purpose, which is exactly where Haiku is unsteady
+    # (step 3b experiment without this rule: c01 passed in only 2 of 3 trials on Haiku). A comparison of two things in
+    # the present ("בין X ל־Y" without a year) Haiku handles as well as Sonnet (comparison category, step 3a), so it is
+    # left to the other rules. Chosen in step 4 (configuration "routed-years").
     (re.compile(r"(^|\s)בין\s.+\sל\S"), "בין ... ל..."),
     # "X לעומת Y": a comparison, the same as above
     (re.compile(r"לעומת"), "לעומת"),
@@ -52,22 +55,15 @@ MULTI_PART = [
 ]
 
 
-# Experiment variant (routed-years), chosen with the environment variable ROUTER_VARIANT=years; without it the router
-# is exactly the main one above. In it, "בין X ל־Y" goes to Sonnet only when the question has a year (4 digits):
-# a comparison between two periods must quote the old, superseded document on purpose, which is where Haiku is
-# unsteady (step 3b experiment: c01 passed in only 2 of 3 trials on Haiku). A comparison of two things in the present
-# ("בין X ל־Y" without a year) is one Haiku handles as well as Sonnet (comparison category, step 3a).
-# agent.py calls route(question) without the configuration's name, hence an environment variable.
 YEAR = re.compile(r"(?<!\d)\d{4}(?!\d)")          # exactly 4 digits: 2023, 2025 (not 179,900, not 10%)
 BETWEEN_RULE = MULTI_PART[1][1]
 
 
 def route_with_reason(question: str) -> tuple[str, str]:
     """The model for this question and the rule that chose it (for the notes and the report)."""
-    years_variant = os.environ.get("ROUTER_VARIANT", "") == "years"
     for pattern, why in MULTI_PART:
         if pattern.search(question):
-            if years_variant and why == BETWEEN_RULE:
+            if why == BETWEEN_RULE:
                 if not YEAR.search(question):
                     continue                       # a present-day comparison: the other rules decide
                 return SONNET, f"multi-part: {why} with a year"
