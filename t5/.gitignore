@@ -1,0 +1,9 @@
+.env
+runs/
+__pycache__/
+.venv/
+
+# The course repo's root .gitignore ignores *.jsonl (t3's offline traces). The dataset of this exercise is
+# jsonl and must be committed: bench.py, gate.py and the CI gate read it.
+!evals/tasks.jsonl
+!evals/my_tasks.jsonl
