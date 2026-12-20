@@ -11,6 +11,7 @@ Two strategies (research/configs.py chooses between them):
 The checks may use what the run recorded (result["citations"], result["fetched"], result["report"]), never the
 expected answer: in production there is none.
 """
+import os
 import re
 
 from research.corpus import corpus
@@ -51,10 +52,25 @@ MULTI_PART = [
 ]
 
 
+# Experiment variant (routed-years), chosen with the environment variable ROUTER_VARIANT=years; without it the router
+# is exactly the main one above. In it, "בין X ל־Y" goes to Sonnet only when the question has a year (4 digits):
+# a comparison between two periods must quote the old, superseded document on purpose, which is where Haiku is
+# unsteady (step 3b experiment: c01 passed in only 2 of 3 trials on Haiku). A comparison of two things in the present
+# ("בין X ל־Y" without a year) is one Haiku handles as well as Sonnet (comparison category, step 3a).
+# agent.py calls route(question) without the configuration's name, hence an environment variable.
+YEAR = re.compile(r"(?<!\d)\d{4}(?!\d)")          # exactly 4 digits: 2023, 2025 (not 179,900, not 10%)
+BETWEEN_RULE = MULTI_PART[1][1]
+
+
 def route_with_reason(question: str) -> tuple[str, str]:
     """The model for this question and the rule that chose it (for the notes and the report)."""
+    years_variant = os.environ.get("ROUTER_VARIANT", "") == "years"
     for pattern, why in MULTI_PART:
         if pattern.search(question):
+            if years_variant and why == BETWEEN_RULE:
+                if not YEAR.search(question):
+                    continue                       # a present-day comparison: the other rules decide
+                return SONNET, f"multi-part: {why} with a year"
             return SONNET, f"multi-part: {why}"
     m = PRICE.search(question)
     if m:
@@ -68,10 +84,74 @@ def route(question: str) -> str:
     return route_with_reason(question)[0]
 
 
+# ---- cascade checks ------------------------------------------------------------------------------------------
+# Haiku answers first; these checks decide whether to pay for a second run on Sonnet. They are code only: no extra
+# model call, and they read only what the run recorded (report, citations, fetched) and the documents' own status
+# (which the fetch tool returns to the agent), never the expected answer. Each escalation pays twice (money and time),
+# so every check targets a failure seen in step 3a, not "anything that looks a little odd".
+CLAIM = re.compile(r"\[\d+\]")                                  # a sentence that carries a citation
+HEDGE = re.compile(r"ייתכן|כנראה|לא בטוח|אולי|בערך|משוער")       # the model guessing instead of quoting
+# A standalone number (204, 2,500, 179,900), not digits inside a word: "OF-450" and "E5" are names, not values.
+NUMBER = re.compile(r"(?<![\w\-])\d[\d,.]*")
+MIN_REPORT_CHARS = 15     # below this there is no sentence at all; a short answer WITH a citation is a valid answer
+
+
 def needs_escalation(result: dict) -> tuple[bool, str]:
     """After the cheap model answered: should the question run again on the stronger model?
-    Returns (True/False, the reason). Used by the "cascade" configuration (step 3b)."""
-    # TODO: return (True, "why") when the answer looks unreliable. Ideas: a cited doc that was never fetched;
-    # a cited doc whose status is superseded (corpus().docs[doc_id].status); a question with several parts
-    # (split_parts) and fewer claims than parts. Otherwise (False, "").
+    Returns (True/False, the reason). Used by the "cascade" configuration. The first check that fires wins."""
+    question, report = result.get("question", ""), (result.get("report") or "").strip()
+    citations, fetched = result.get("citations", []), set(result.get("fetched", []))
+    body = report.partition("מקורות:")[0]
+    sentences = [s for s in body.splitlines() if s.strip()]
+    claims = [s for s in sentences if CLAIM.search(s)]
+    abstained = GAP in report                    # "לא מצאתי מקור רשמי": a legitimate answer when there is no source
+
+    # 1. Empty or almost empty answer: nothing to show the manager. Never a valid result. (Length alone is not a
+    #    problem: "the power is 204 hp [1]" is a complete answer. Only an answer too short to hold a sentence.)
+    if len(body) < MIN_REPORT_CHARS and not claims:
+        return True, "empty or too short"
+
+    # 2. Claims without sources: no citation at all, and the model did not say it found nothing. An answer that
+    #    abstains ("לא מצאתי מקור רשמי") is NOT escalated: on questions with no source it is the right answer, and
+    #    Sonnet would only pay to say the same thing (no_source: same pass rate on both models in step 3a).
+    if not citations and not abstained:
+        return True, "no citations and no 'not found'"
+
+    # 3. A cited source that was never opened: an invented citation (the gate tolerates ~0 of these).
+    unopened = [c["doc_id"] for c in citations if c["doc_id"] not in fetched]
+    if unopened:
+        return True, f"cites a document it never opened: {', '.join(unopened)}"
+
+    # 4. A cited document that was superseded, when the question names no year. Step 3a: half the time Haiku ignores
+    #    "only current documents" and quotes the old price list. With a year in the question, quoting the old
+    #    document can be exactly what was asked ("what changed between 2023 and 2025").
+    docs = corpus().docs
+    stale = [c["doc_id"] for c in citations if c["doc_id"] in docs and docs[c["doc_id"]].status == "superseded"]
+    if stale and not YEAR.search(question):
+        return True, f"cites a superseded document: {', '.join(stale)}"
+
+    # 5. Two claims that say the same thing with different numbers: e.g. an old and a new price side by side. Found
+    #    by comparing the sentences with their numbers and citations removed.
+    seen: dict[str, set] = {}
+    for s in claims:
+        key = NUMBER.sub("#", CLAIM.sub("", s)).strip()
+        nums = frozenset(NUMBER.findall(CLAIM.sub("", s)))
+        if nums and key in seen and nums not in seen[key]:
+            return True, "the same claim with two different numbers"
+        seen.setdefault(key, set()).add(nums)
+
+    # 6. A multi-part question answered with fewer claims than it has parts (abstentions count as an answer to a
+    #    part). Step 3a: Haiku answers a multi-part question as if it had one part.
+    parts = split_parts(question)
+    answered = len(claims) + report.count(GAP)
+    if len(parts) > 1 and answered < len(parts):
+        return True, f"{len(parts)}-part question, {answered} answered"
+
+    # 7. Hedging words in the model's OWN words: a sentence without a citation that guesses. A cited sentence quotes
+    #    its source, and a source may itself say "ייתכן" (a recall notice: "it may be that the cap is loose").
+    for s in sentences:
+        m = HEDGE.search(s)
+        if m and not CLAIM.search(s):
+            return True, f"uncertain wording: '{m.group(0)}'"
+
     return False, ""
