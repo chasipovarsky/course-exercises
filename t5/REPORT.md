@@ -127,7 +127,7 @@ The decision
 - לבדוק את ה־router על שאלות אמיתיות מהלוגים: כמה מהן נשלחות ל־Sonnet, ואילו ניסוחים של שאלה בכמה חלקים הכללים מפספסים.
 - לוודא ב־usage של ה־API שה־cache באמת נקרא (`cache_read_input_tokens`), ושה־prefix ארוך מהמינימום של כל מודל.
 
-**קישור להשוואת ה־experiments ב־Langfuse:** _[להוסיף קישור]_
+הריצות רשומות ב-dataset research/ofek-regression ב-Langfuse
 
 ## חלק 5 (אתגר): שער תקציב
 
