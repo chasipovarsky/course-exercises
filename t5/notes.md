@@ -414,3 +414,14 @@ Langfuse: gate-baseline https://cloud.langfuse.com/project/cmx3o0spb00vxad0e6w6d
 **הזמן של ריצת השער (נבדק):** בריצה הראשונה של `gate.py --config routed --approve` נרשמו 4,003 שניות (`seconds`), לעומת 15 שניות של baseline. **ריצה חוזרת** (`gate.py --config routed`, בלי `--approve`) לקחה 15 שניות מקצה לקצה (10.7 שניות בתוך ה־experiment), עם אותן תוצאות: cost 0.004862, pass 0.90, אותן שלוש משימות שנכשלו. **הסיבה:** לפי יומן האירועים של Windows (Kernel-Power 42/107), המחשב נכנס למצב שינה ב־16:49:34, מיד אחרי שהריצה התחילה, וחזר ב־17:55:57. זה 3,982 שניות של שינה מתוך 4,003. כלומר הזמן לא הלך ל־Langfuse, לקריאות למודל או ל־retries. ב־CI אין שינה, והריצות של ה־workflow בשיעור 4 לקחו 30–40 שניות, הרבה מתחת למגבלה של 30 דקות.
 
 push: `34bc701..56a8647`.
+
+### ה־PRs בריפו של שיעור 4
+
+ענף בסיס `lesson-05` ב־`chasipovarsky/lesson-04-research-evals`, שנוצר מ־main. main לא השתנה, כי הוא ההגשה של t4. הענף מכיל את קוד t5 (commit 61899f4) עם `ACTIVE = "baseline"`, ואת `baseline.json` שאושר על routed. README.md, REPORT.md ו־.gitignore נשארו של שיעור 4. לתוכו נפתחו שני PRs, ובכל אחד שורה אחת משתנה (`ACTIVE` ב־`research/configs.py`). שניהם לא מוזגו.
+
+| PR | שינוי | CI | זמן |
+|---|---|---|---|
+| [#3](https://github.com/chasipovarsky/lesson-04-research-evals/pull/3) | baseline → routed | ✅ עבר | 26 ש׳ |
+| [#4](https://github.com/chasipovarsky/lesson-04-research-evals/pull/4) | baseline → haiku | ❌ נחסם (נשאר פתוח כהדגמה) | 30 ש׳ |
+
+ב־#4 ה־CI נחסם בדיוק מאותן סיבות כמו בריצה המקומית: must_not_say 0.900 < 0.95, vital_covered 0.819 < 0.85, task_pass_rate 0.767 < 0.90, ונסיגה מול `baseline.json` (y01, t01, m04, m06 עברו ב־routed ונכשלות ב־haiku). החסימה היא על איכות, לא על תקציב: haiku זולה מאוד ($0.0005). ה־action מסמן "Local dataset", כלומר השער ב־CI רץ על קבצי המשימות שבריפו. לכן היה חשוב לסנכרן קודם את `my_tasks.jsonl`.
